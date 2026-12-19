@@ -12,7 +12,7 @@ export default function Login(){
  async function google(){if(!supabase)return;const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirectUrl()}});if(error)setMsg('Google em ativação: '+error.message)}
  if(user)return <section className="container-x py-32"><div className="card mx-auto max-w-lg text-center"><h1 className="text-3xl font-black">Olá, {profile?.full_name||user.email}</h1><p className="mt-2 text-slate-500">{user.email} · {profile?.role||'member'}</p><div className="mt-6 flex justify-center gap-3"><Link className="btn-primary" to="/minha-conta">Minha conta</Link>{profile&&profile.role!=='member'&&<Link className="btn-dark" to="/admin">Painel</Link>}<button className="btn-dark" onClick={signOut}>Sair</button></div></div></section>
  return <section className="bg-sand py-28"><div className="container-x"><form onSubmit={submit} className="card mx-auto max-w-md">
-  <h1 className="text-3xl font-black text-navy-900">{mode==='in'?'Entrar':'Criar conta'}</h1><p className="mt-2 text-sm text-slate-500">AIHB/SC · conta salva no banco, igual M7.</p>
+  <h1 className="text-3xl font-black text-navy-900">{mode==='in'?'Entrar':'Criar conta'}</h1><p className="mt-2 text-sm text-slate-500">AIHB/SC · conta salva no banco.</p>
   <button type="button" onClick={google} className="btn-dark mt-6 w-full">Continuar com Google</button>
   <div className="my-5 text-center text-xs font-bold text-slate-400">OU E-MAIL</div>
   {mode==='up'&&<input className="input mb-3" required placeholder="Nome completo" value={name} onChange={e=>setName(e.target.value)}/>}
