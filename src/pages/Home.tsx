@@ -20,7 +20,7 @@ const support = [
 export default function Home() {
   return (
     <>
-      {/* HERO — estrutura M7: fundo escuro premium, headline forte, CTAs, visual à direita */}
+      {/* HERO: fundo escuro premium, headline forte, CTAs, visual à direita */}
       <section className="relative overflow-hidden bg-navy-950 pb-24 pt-36 text-white lg:pb-32 lg:pt-44">
         <img src="/foto-comunidade-2.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-navy-950/72" />
         <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
